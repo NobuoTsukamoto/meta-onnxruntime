@@ -21,18 +21,12 @@ SRC_URI = "git://github.com/microsoft/onnxruntime.git;branch=rel-1.31.1;protocol
 # Generated with scripts/update-onnxruntime-deps.py ${PV}
 require conf/onnxruntime-deps-${PV}.inc
 
-DEPENDS += "\
-    python3-pip-native \
-    python3-wheel-native \
-    python3 \
-    python3-numpy \
-    python3-pybind11 \
-"
+# The Python bindings are built by default.  Remove "python" from
+# PACKAGECONFIG in a bbappend to build only the C/C++ API.
+DEPENDS += "python3-native"
 
-RDEPENDS:${PN} += " \
-    python3 \
-    python3-numpy \
-"
+PACKAGECONFIG ??= "python"
+PACKAGECONFIG[python] = "-Donnxruntime_ENABLE_PYTHON=ON,-Donnxruntime_ENABLE_PYTHON=OFF,python3-pip-native python3-wheel-native python3 python3-numpy python3-pybind11,python3 python3-numpy"
 
 inherit cmake python3-dir onnxruntime-offline-deps
 
@@ -63,7 +57,6 @@ EXTRA_OECMAKE:append = " \
     -Donnxruntime_RUN_ONNX_TESTS=OFF \
     -Donnxruntime_GENERATE_TEST_REPORTS=ON \
     -Donnxruntime_USE_MIMALLOC=OFF \
-    -Donnxruntime_ENABLE_PYTHON=ON \
     -DPython_EXECUTABLE=${STAGING_BINDIR_NATIVE}/${PYTHON_PN}-native/${PYTHON_PN} \
     -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/${PYTHON_PN}-native/${PYTHON_PN} \
     -Donnxruntime_BUILD_CSHARP=OFF \
@@ -161,17 +154,21 @@ EXTRA_OECMAKE:append:raspberrypi4-64 = " \
 "
 
 do_compile:append() {
-    ${STAGING_BINDIR_NATIVE}/${PYTHON_PN}-native/${PYTHON_PN} ${S}/setup.py bdist_wheel
+    if [ "${@bb.utils.contains('PACKAGECONFIG', 'python', '1', '0', d)}" = "1" ]; then
+        ${STAGING_BINDIR_NATIVE}/${PYTHON_PN}-native/${PYTHON_PN} ${S}/setup.py bdist_wheel
+    fi
 }
 
 do_install:append() {
-    install -d ${D}/${PYTHON_SITEPACKAGES_DIR}
+    if [ "${@bb.utils.contains('PACKAGECONFIG', 'python', '1', '0', d)}" = "1" ]; then
+        install -d ${D}/${PYTHON_SITEPACKAGES_DIR}
 
-    TAGING_INCDIR=${STAGING_INCDIR} \
-    STAGING_LIBDIR=${STAGING_LIBDIR} \
-    ${STAGING_BINDIR_NATIVE}/${PYTHON_PN}-native/${PYTHON_PN} -m pip install --disable-pip-version-check -v \
-    -t ${D}/${PYTHON_SITEPACKAGES_DIR} --no-cache-dir --no-deps dist/onnxruntime-${DPV}-*.whl
-    chown -R root:root ${D}${PYTHON_SITEPACKAGES_DIR}
+        TAGING_INCDIR=${STAGING_INCDIR} \
+        STAGING_LIBDIR=${STAGING_LIBDIR} \
+        ${STAGING_BINDIR_NATIVE}/${PYTHON_PN}-native/${PYTHON_PN} -m pip install --disable-pip-version-check -v \
+        -t ${D}/${PYTHON_SITEPACKAGES_DIR} --no-cache-dir --no-deps dist/onnxruntime-${DPV}-*.whl
+        chown -R root:root ${D}${PYTHON_SITEPACKAGES_DIR}
+    fi
 }
 
 FILES:${PN}-dev = " \
