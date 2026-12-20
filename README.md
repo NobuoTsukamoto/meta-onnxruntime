@@ -71,6 +71,19 @@ IMAGE_INSTALL:append = " onnxruntime"
 $ bitbake core-image-weston
 ```
 
+### Build without the Python bindings
+
+The `onnxruntime` recipe builds and installs the Python bindings by default.
+If only the C/C++ API is needed, remove the `python` feature from
+`PACKAGECONFIG` in a bbappend or in `conf/auto.conf`:
+
+```
+PACKAGECONFIG:remove = "python"
+```
+
+This skips the pybind11 extension module and drops the `python3` and
+`python3-numpy` runtime dependencies.
+
 ## Third-party dependencies of ONNX Runtime
 
 ONNX Runtime downloads its third-party dependencies (abseil, protobuf, onnx, ...)
