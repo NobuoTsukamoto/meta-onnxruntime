@@ -68,8 +68,8 @@ EXTRA_OECMAKE:append = " \
     -DPYTHON_MODULE_EXTENSION=".cpython-${PYTHON_VERSION_ORT_GENAI}-${TARGET_ARCH}-linux-gnu.so" \
  "
 
-do_configure[network] = "1"
-do_compile[network] = "1"
+do_configure[network] = True
+do_compile[network] = True
 
 do_compile:append() {
     cd ${B}/wheel
