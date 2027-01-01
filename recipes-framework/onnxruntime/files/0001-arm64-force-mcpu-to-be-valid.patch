@@ -9,10 +9,10 @@ Upstream-Status: Submitted [https://github.com/microsoft/onnxruntime/pull/21117]
  1 file changed, 14 insertions(+)
 
 diff --git a/cmake/onnxruntime_mlas.cmake b/cmake/onnxruntime_mlas.cmake
-index 02168b4d57..27b1025446 100644
+index 19cacb56b8..840cb4a1c0 100644
 --- a/cmake/onnxruntime_mlas.cmake
 +++ b/cmake/onnxruntime_mlas.cmake
-@@ -96,6 +96,20 @@ endif()
+@@ -190,6 +190,20 @@ endif()
  
  set(ONNXRUNTIME_MLAS_LIBS onnxruntime_mlas)
  

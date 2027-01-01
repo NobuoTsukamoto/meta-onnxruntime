@@ -14,10 +14,10 @@ Upstream-Status: Submitted [https://github.com/microsoft/onnxruntime/pull/27377]
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/cmake/onnxruntime_python.cmake b/cmake/onnxruntime_python.cmake
-index 2c8ff75677..4313651471 100644
+index b05caad73c..ff261bc760 100644
 --- a/cmake/onnxruntime_python.cmake
 +++ b/cmake/onnxruntime_python.cmake
-@@ -142,10 +142,10 @@ if(APPLE)
+@@ -146,10 +146,10 @@ if(APPLE)
    target_link_options(onnxruntime_pybind11_state PRIVATE  "LINKER:-exported_symbols_list,${ONNXRUNTIME_ROOT}/python/exported_symbols.lst")
  elseif(UNIX)
    if (onnxruntime_ENABLE_EXTERNAL_CUSTOM_OP_SCHEMAS)

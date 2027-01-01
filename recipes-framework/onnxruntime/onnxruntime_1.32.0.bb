@@ -8,9 +8,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0f7e3b1308cb5c00b372a6e78835732d"
 BPV = "${@'.'.join(d.getVar('PV').split('.')[0:2])}"
 DPV = "${@'.'.join(d.getVar('PV').split('.')[0:3])}"
 
-SRCREV = "6af1a932e2286d5c58166085d24c68783033edee"
+SRCREV = "fab30a46491a40f5e4c968b80e8a59acbbb91b53"
 
-SRC_URI = "git://github.com/microsoft/onnxruntime.git;branch=rel-1.31.1;protocol=https \
+SRC_URI = "git://github.com/microsoft/onnxruntime.git;branch=rel-1.32.0;protocol=https \
            file://0001-arm64-force-mcpu-to-be-valid.patch \
            file://0001-Set-stack-non-executable-for-onnxruntime_pybind11_st.patch \
            file://0002-ONNXRuntime-v1.21.0.patch \

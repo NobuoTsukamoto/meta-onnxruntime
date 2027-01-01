@@ -4,10 +4,10 @@ Upstream-Status: Pending
  1 file changed, 1 deletion(-)
 
 diff --git a/cmake/onnxruntime_python.cmake b/cmake/onnxruntime_python.cmake
-index 4313651471..c6a6ee1997 100644
+index ff261bc760..1f6e0d8a8f 100644
 --- a/cmake/onnxruntime_python.cmake
 +++ b/cmake/onnxruntime_python.cmake
-@@ -235,7 +235,6 @@ target_link_libraries(onnxruntime_pybind11_state PRIVATE
+@@ -238,7 +238,6 @@ target_link_libraries(onnxruntime_pybind11_state PRIVATE
      onnxruntime_common
      onnxruntime_flatbuffers
      ${pybind11_lib}
