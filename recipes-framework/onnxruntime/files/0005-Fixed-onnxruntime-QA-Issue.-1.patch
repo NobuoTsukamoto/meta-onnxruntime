@@ -4,10 +4,10 @@ Upstream-Status: Pending
  1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/setup.py b/setup.py
-index fcde855cf2..99a03ad4e1 100644
+index 7a7b498f53..79cac3170e 100644
 --- a/setup.py
 +++ b/setup.py
-@@ -912,10 +912,6 @@ setup(
+@@ -872,10 +872,6 @@ setup(
      extras_require=extras_require,
      python_requires=">=3.11",
      keywords="onnx machine learning",

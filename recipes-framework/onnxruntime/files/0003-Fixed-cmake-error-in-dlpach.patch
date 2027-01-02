@@ -4,10 +4,10 @@ Upstream-Status: Pending
  1 file changed, 1 insertion(+)
 
 diff --git a/cmake/external/onnxruntime_external_deps.cmake b/cmake/external/onnxruntime_external_deps.cmake
-index b7bc9aff89..bcce196749 100644
+index 04c7a55777..22ce68c066 100644
 --- a/cmake/external/onnxruntime_external_deps.cmake
 +++ b/cmake/external/onnxruntime_external_deps.cmake
-@@ -664,6 +664,7 @@ if(onnxruntime_ENABLE_DLPACK)
+@@ -672,6 +672,7 @@ if(onnxruntime_ENABLE_DLPACK)
      EXCLUDE_FROM_ALL
      FIND_PACKAGE_ARGS NAMES dlpack
    )
